@@ -7,12 +7,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include "ilk_seviye.h"
-#include "ikinci_seviye.h"
-
+#include "simsekcetinilk_seviye.h"
+#include "simsekcetinikinci_seviye.h"
+#include "simsekcetinkullanici.h"
+#include "simsekcetinUtility.h"
+#define SCORE_FILE "/Users/muhammedsimsek/Desktop/score.txt"
 
 int dice(void) {
-    return (random() % 6) + 1;
+    return (rand() % 6) + 1;
 }
 
 int random_point(void) {
@@ -28,7 +30,7 @@ int random_point(void) {
 
 
 void display_menu(void) {
-    printf("\n*** Train Loading Management System ***\n");
+    printf("\n*** Treasure Hunt Game ***\n");
     printf("Start Game (1) \n");
     printf("Scoreboard (2) \n");
     printf("Exit (3) \n");
@@ -53,46 +55,56 @@ int main(void) {
                 int answer ;
                 printf("Level (1)\n");
                 printf("Level (2)\n");
-                
+                printf("Exit  (3)\n");
                 scanf("%d", &answer);
                 
                 if (answer==1) {
                     ilk_seviyeyi_oynat();
                 }
                 else if (answer ==2){
-             
+                    
                     
                     ikinci_seviyeyi_oynat();
                     
                 }
                 else
-                    printf("Invalid choice. Please try again.\n");
+                    printf("çıkılıyor ... \n");
                 
                 break;
-            case 2:
-                
-                // score işlemleri
-                
-                
+            case 2:{
+         
+                char isim[50];
+                printf("Lütfen isim giriniz: ");
+                scanf("%s", isim);
+
+                Node* tree = buildUserScoreTree(SCORE_FILE, isim);
+                if (tree == NULL) {
+                    printf("Kullanıcıya ait kayıt bulunamadı.\n");
+                    break;
+                }
+
+                printf("Username : %s\n", isim);
+                printf("All the scores : ");
+
+                int isFirst = 1;
+                printScoresInOrder(tree, &isFirst);
+                printf("\n");
+
+                // 💡 İşte buraya bunu ekliyoruz:
+                printMinMaxScore(tree);
+
+                freeTree(tree);
                 break;
+            
                 
+            }
             case 3:
                 printf("Exiting program.\n");
                 
-                // Hafıza temizliği
-                /*  free(current_train);
-                 free(material_head);
-                 free(wagon_head);
-                 clear_file_content("Train_Information.txt");
-                 
-                 return 0;
-                 default:
-                 printf("Invalid choice. Please try again.\n");
-                 }*/
-        }
-        
-        
-    }}
+               
+                
+                
+        }}}
     
 
 

@@ -9,7 +9,6 @@
 #define ilk_seviye_h
 
 
-
 typedef struct First_Level_Box {
     int point;
     int box_number;
@@ -17,6 +16,7 @@ typedef struct First_Level_Box {
     struct First_Level_Box* next;
   
 } First_Level_Box;
+
 
 extern First_Level_Box* head ;
 int dice(void);
@@ -26,10 +26,6 @@ First_Level_Box* yenibox(void);
 void ilk_seviyeyi_oynat(void);
 
 // son vagon olayını sadece file op sayfasında kullandım
-
-
-
-
 
 
 
